@@ -1,0 +1,301 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #b6eaff 0%, #eddcf6 100%);
+  color: #333;
+  min-height: 100vh;
+}
+
+header {
+  background: linear-gradient(90deg, #007bff 60%, #76d5ff 100%);
+  color: #fff;
+  padding: 22px 28px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 0 0 22px 22px;
+  align-items: center;
+  box-shadow: 0 6px 24px rgba(0, 123, 255, 0.14);
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.1rem;
+  letter-spacing: 2px;
+}
+
+.date {
+  font-size: 14px;
+}
+
+.connection-card {
+  background: linear-gradient(100deg, #fff 85%, #daf8f8 100%);
+  border-radius: 18px;
+  padding: 16px;
+  margin: 20px auto;
+  width: 85%;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  font-size: 1.1rem;
+  transition: box-shadow 0.24s;
+}
+.connection-card:active {
+  box-shadow: 0 0px 0px rgba(0, 0, 0, 0.02);
+}
+
+.circle-container {
+  position: relative;
+  width: 205px;
+  height: 205px;
+  margin: 30px auto;
+}
+.progress-ring {
+  transform: rotate(-90deg);
+}
+.progress-ring__circle {
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.45, 0.34, 0.64, 1.07);
+}
+.circle-text {
+  position: absolute;
+  top: 53px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  transition: color 0.3s;
+}
+.circle-text h2 {
+  font-size: 2.3rem;
+  margin-bottom: 3px;
+  color: #2172bd;
+}
+.circle-text h3 {
+  margin-top: 3px;
+  font-size: 1.2rem;
+  color: #34a853;
+}
+.btns button {
+  background: linear-gradient(135deg, #2196f3 0%, #64b5f6 100%);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 18px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(25, 118, 210, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.25s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.btns button:hover,
+.btns button:focus {
+  background: linear-gradient(135deg, #64b5f6 0%, #2196f3 100%);
+  box-shadow: 0 8px 22px rgba(3, 169, 244, 0.55);
+  transform: scale(1.1);
+}
+.btns button:active {
+  transform: scale(0.96);
+  box-shadow: 0 4px 10px rgba(25, 118, 210, 0.25);
+}
+
+.tab {
+  display: none;
+  text-align: center;
+}
+.tab.active {
+  display: block;
+  animation: fadeIn 0.8s;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Fixed bottom navigation with transparent background */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
+  padding: 12px 0;
+  display: flex;
+  justify-content: space-around;
+  box-shadow: 0 -1px 8px rgba(0, 0, 0, 0.06);
+  z-index: 10000;
+}
+
+.bottom-nav button {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #6c757d;
+  padding: 10px 0;
+  border-radius: 0;
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.bottom-nav button .icon {
+  font-size: 22px;
+  margin-bottom: 3px;
+  line-height: 1;
+  transition: color 0.3s ease;
+}
+
+.bottom-nav button.active,
+.bottom-nav button:hover,
+.bottom-nav button:focus {
+  color: #007bff;
+  transform: scale(1.15);
+  outline: none;
+}
+
+.bottom-nav button.active .icon,
+.bottom-nav button:hover .icon,
+.bottom-nav button:focus .icon {
+  color: #0056b3;
+}
+
+/* Other buttons styling */
+#goals button,
+#settings button {
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  border-radius: 20px;
+  box-shadow: 0 6px 17px rgba(25, 118, 210, 0.35);
+  background: linear-gradient(135deg, #4caf50 0%, #81c784 100%);
+  color: white;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+#goals button:hover,
+#goals button:focus,
+#settings button:hover,
+#settings button:focus {
+  background: linear-gradient(135deg, #81c784 0%, #4caf50 100%);
+  box-shadow: 0 9px 28px rgba(76, 175, 80, 0.5);
+  transform: scale(1.08);
+}
+button.reset {
+  background: linear-gradient(135deg, #f44336 0%, #e57373 100%);
+  box-shadow: 0 6px 17px rgba(244, 67, 54, 0.35);
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 20px;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+button.reset:hover,
+button.reset:focus {
+  background: linear-gradient(135deg, #e57373 0%, #f44336 100%);
+  box-shadow: 0 9px 28px rgba(244, 67, 54, 0.5);
+  transform: scale(1.08);
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(23, 56, 63, 0.29);
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.5s;
+}
+.popup-content {
+  background: linear-gradient(135deg, #fefefd, #a6e6ec 90%);
+  box-shadow: 0 4px 24px rgba(47, 177, 200, 0.12);
+  padding: 30px;
+  border-radius: 22px;
+  text-align: center;
+}
+#achievementList li {
+  font-size: 0.95rem;
+  color: #2e8ef8;
+  margin-top: 7px;
+  background: #f6f9ff;
+  border-radius: 6px;
+  padding: 6px 15px;
+}
+input[type='number'],
+#goalInput {
+  border: 2px solid #e3e8f5;
+  border-radius: 10px;
+  outline: none;
+  padding: 8px 12px;
+  margin: 7px 0;
+  background: #fafdff;
+  transition: box-shadow 0.22s;
+}
+input[type='number']:focus {
+  box-shadow: 0 0 0 2px #80bdff;
+  border-color: #007bff;
+}
+
+/* Splash screen styles */
+.splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #72b5ff 60%, #e6e1ff 100%);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.splash-content {
+  text-align: center;
+  color: #fff;
+  padding: 15px 40px;
+}
+.splash-logo {
+  font-size: 5rem;
+  animation: popFade 0.8s ease;
+}
+.splash-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+.splash-sub {
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  margin-top: 10px;
+  opacity: 0.85;
+}
+@keyframes popFade {
+  from {
+    transform: scale(0.8);
+    opacity: 0.2;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.splash.hide {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s;
+}
