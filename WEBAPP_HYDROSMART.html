@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydro Smart</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #bfe3ff, #e8d9ff);
+    overflow-x: hidden;
+    transition: 0.3s;
+  }
+  body.dark { background: #111; color: white; }
+
+  .topBar {
+    background: #111;
+    color: white;
+    padding: 15px;
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .banner {
+    width: 92%;
+    margin: 15px auto;
+    padding: 25px;
+    border-radius: 22px;
+    background: linear-gradient(to right, #007bff, #00bfff);
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .banner small { font-size: 15px; font-weight: normal; }
+
+  .statusCard {
+    width: 90%;
+    margin: 15px auto;
+    background: rgba(255,255,255,0.85);
+    padding: 15px;
+    border-radius: 18px;
+    text-align: center;
+    font-size: 18px;
+  }
+
+  body.dark .statusCard {
+    background: #222;
+    color: white;
+  }
+
+  .waterCircle {
+    width: 220px;
+    height: 220px;
+    margin: 30px auto;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    border: 8px solid rgba(200,200,200,0.3);
+    background: rgba(255,255,255,0.3);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  .waterWave {
+    position: absolute;
+    bottom: 0;
+    width: 200%;
+    height: 0%;
+    background: rgba(0,123,255,0.65);
+    border-radius: 40%;
+    animation: waveMove 4s infinite linear;
+    transition: height 0.8s ease;
+  }
+
+  @keyframes waveMove {
+    0% { transform: translateX(-25%) rotate(0deg); }
+    100% { transform: translateX(-25%) rotate(360deg); }
+  }
+
+  .waterText {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .waterText h1 { margin: 0; font-size: 42px; color: #007bff; }
+  body.dark .waterText h1 { color: #4da3ff; }
+
+  .waterText p { margin: 5px 0; font-size: 18px; }
+  .waterText span { font-size: 22px; font-weight: bold; color: green; }
+
+  .btnRow {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  .btnRow button,
+  .primaryBtn {
+    padding: 15px 20px;
+    border: none;
+    border-radius: 18px;
+    font-size: 16px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(to right, #007bff, #00bfff);
+  }
+
+  .tabPage { display: none; padding-bottom: 90px; }
+  .activeTab { display: block; }
+
+  .bottomNav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.95);
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+    border-top: 1px solid #ccc;
+  }
+
+  .bottomNav button {
+    border: none;
+    background: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: gray;
+  }
+
+  .bottomNav button.active {
+    color: #007bff;
+    font-weight: bold;
+  }
+
+  .appCard {
+    width: 90%;
+    margin: 18px auto;
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  }
+
+  body.dark .appCard { background: #222; color: #fff; }
+
+  .appCard input, select {
+    width: 92%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 14px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+
+  .stopBtn {
+    width: 95%;
+    margin-top: 10px;
+    padding: 14px;
+    border: none;
+    border-radius: 18px;
+    font-size: 15px;
+    background: #ff4444;
+    color: white;
+    cursor: pointer;
+  }
+
+  .popupOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+
+  .popupCard {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 80%;
+    max-width: 330px;
+  }
+
+  .popupCard button {
+    margin: 10px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 15px;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+  }
+
+  .achievementCard {
+    width: 90%;
+    margin: 15px auto;
+    padding: 15px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.85);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    display: flex;
+    gap: 12px;
+  }
+
+  .achievementDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #007bff;
+  }
+
+  .profileHeader { text-align: center; margin-top: 20px; }
+
+  .connectedBtn { background: #28a745 !important; }
+  .confetti {
+    position: fixed;
+    top: -10px;
+    width: 8px;
+    height: 14px;
+    background: gold;
+    border-radius: 4px;
+    animation: fall linear forwards;
+    z-index: 99999;
+  }
+  @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="topBar">Hydro Smart 💧</div>
+
+<!-- HOME -->
+<div id="home" class="tabPage activeTab">
+  <div class="banner">
+    <div>HydroTrack <br><small id="welcomeDash">Welcome 💧</small></div>
+    <small id="dateText"></small>
+  </div>
+
+  <div class="statusCard" id="homeStatus">🔴 Bottle Not Connected</div>
+
+  <div class="waterCircle">
+    <div class="waterWave" id="waterWave"></div>
+    <div class="waterText">
+      <h1><span id="mlText">0</span>ml</h1>
+      <p>of <span id="goalText">2000</span>ml</p>
+      <span id="percentText">0%</span>
+    </div>
+  </div>
+
+  <div class="btnRow">
+    <button onclick="addWater(250)">+250ml</button>
+    <button onclick="addWater(500)">+500ml</button>
+    <button onclick="addWater(1000)">+1L</button>
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div id="achievements" class="tabPage">
+  <h2 style="text-align:center;">🏆 Achievements</h2>
+  <div id="achievementList"></div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="tabPage">
+  <div class="profileHeader">
+    <h2>⚙ Settings</h2>
+    <p id="welcomeUser">Not logged in</p>
+  </div>
+
+  <!-- Bottle Connect -->
+  <div class="appCard">
+    <h3>🔗 Bottle Connection</h3>
+    <button id="connectBtn" class="primaryBtn" onclick="toggleConnect()">Connect Bottle</button>
+  </div>
+
+  <!-- Set Goal -->
+  <div class="appCard">
+    <h3>🎯 Set Daily Goal</h3>
+    <input type="number" id="goalInput" placeholder="Enter goal in ml">
+    <button class="primaryBtn" onclick="setGoal()">Update Goal</button>
+  </div>
+
+  <!-- Demo Login -->
+  <div class="appCard">
+    <h3>👤Login</h3>
+    <input id="username" placeholder="Enter Name">
+    <button class="primaryBtn" onclick="saveUser()">Continue →</button>
+  </div>
+
+  <!-- Appearance -->
+  <div class="appCard">
+    <h3>🌙 Appearance</h3>
+    <button class="primaryBtn" onclick="toggleMode()">Toggle Dark / Light Mode</button>
+  </div>
+
+  <!-- Reminder -->
+  <div class="appCard">
+    <h3>⏰ Reminder Interval</h3>
+    <select id="intervalSelect" onchange="startIntervalReminder()">
+      <option value="15">15 Minutes</option>
+      <option value="30">30 Minutes</option>
+      <option value="60">1 Hour</option>
+      <option value="120">2 Hours</option>
+    </select>
+    <p id="reminderStatus"></p>
+    <button class="stopBtn" onclick="stopReminder()">Stop Reminder</button>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popupOverlay">
+  <div class="popupCard">
+    <h2 id="popupTitle"></h2>
+    <p id="popupMsg"></p>
+    <div id="popupButtons"></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="bottomNav">
+  <button class="active" onclick="switchTab('home',this)">Home</button>
+  <button onclick="switchTab('achievements',this)">Achievements</button>
+  <button onclick="switchTab('settings',this)">Settings</button>
+</div>
+
+<script>
+let intake = 0;
+let goal = 2000;
+let achievements = JSON.parse(localStorage.getItem("achievements")) || [];
+let reminderInterval = null;
+let connected = false;
+
+document.getElementById("dateText").innerText = new Date().toDateString();
+
+function switchTab(id, btn){
+  document.querySelectorAll(".tabPage").forEach(t => t.classList.remove("activeTab"));
+  document.getElementById(id).classList.add("activeTab");
+  document.querySelectorAll(".bottomNav button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  if(id === 'achievements') renderAchievements();
+}
+
+function addWater(amount){
+  if(!connected){ alert("Connect bottle first"); return; }
+  intake += amount;
+  if(intake > goal) intake = goal;
+  updateUI();
+  if(intake >= goal) goalAchieved();
+}
+
+function updateUI(){
+  let percent = Math.floor((intake / goal) * 100);
+  if(percent>100) percent=100;
+  document.getElementById("mlText").innerText = intake;
+  document.getElementById("percentText").innerText = percent + "%";
+  document.getElementById("waterWave").style.height = percent + "%";
+}
+
+function goalAchieved(){
+  achievements.unshift("Goal achieved at " + new Date().toLocaleString());
+  localStorage.setItem("achievements", JSON.stringify(achievements));
+  showPopup("🎉 Goal Achieved!", "You completed your hydration goal!", [{text:"Awesome!", action:closePopup}]);
+  triggerConfetti();
+  if(navigator.vibrate) navigator.vibrate([200,100,200]);
+}
+
+function renderAchievements(){
+  let list = document.getElementById("achievementList");
+  list.innerHTML = "";
+  achievements.forEach(a=>{
+    let card=document.createElement("div");
+    card.className="achievementCard";
+    card.innerHTML = `<div class="achievementDot"></div><div>${a}</div>`;
+    list.appendChild(card);
+  });
+}
+
+function showPopup(title,msg,buttons){
+  document.getElementById("popupTitle").innerText = title;
+  document.getElementById("popupMsg").innerText = msg;
+  let box=document.getElementById("popupButtons");
+  box.innerHTML="";
+  buttons.forEach(b=>{
+    let btn=document.createElement("button");
+    btn.innerText=b.text;
+    btn.onclick=b.action;
+    box.appendChild(btn);
+  });
+  document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){ document.getElementById("popup").style.display="none"; }
+function triggerConfetti(){
+  for(let i=0;i<25;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=(Math.random()*1+1)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+}
+
+function toggleMode(){ document.body.classList.toggle("dark"); }
+
+function saveUser(){
+  let user = document.getElementById("username").value;
+  if(!user) return;
+  localStorage.setItem("user", user);
+  document.getElementById("welcomeUser").innerText = "Welcome, " + user + " 💧";
+  document.getElementById("welcomeDash").innerText = "Hello, " + user + " 👋";
+  showPopup("✅ Logged In","Hello " + user + "! Stay hydrated today.",[{text:"Continue",action:closePopup}]);
+}
+
+function toggleConnect(){
+  connected = !connected;
+  let btn=document.getElementById("connectBtn");
+  let status=document.getElementById("homeStatus");
+  if(connected){
+    btn.innerText="Connected";
+    btn.classList.add("connectedBtn");
+    status.innerText="🟢 Bottle Connected";
+  } else {
+    btn.innerText="Connect Bottle";
+    btn.classList.remove("connectedBtn");
+    status.innerText="🔴 Bottle Not Connected";
+  }
+}
+
+function setGoal(){
+  let newGoal=parseInt(document.getElementById("goalInput").value);
+  if(newGoal>0){ goal=newGoal; document.getElementById("goalText").innerText=goal; updateUI(); }
+}
+
+function startIntervalReminder(){
+  stopReminder();
+  let mins = document.getElementById("intervalSelect").value;
+  document.getElementById("reminderStatus").innerText="Reminder running every "+mins+" minutes ✅";
+  reminderInterval=setInterval(()=>{
+    showPopup("💧 Hydration Reminder","Time to drink water!",[
+      {text:"Drink Now",action:closePopup},
+      {text:"Remind Later",action:remindLater}
+    ]);
+  }, mins*60*1000);
+}
+
+function stopReminder(){
+  if(reminderInterval) clearInterval(reminderInterval);
+  document.getElementById("reminderStatus").innerText="Reminder stopped ❌";
+}
+
+function remindLater(){
+  closePopup();
+  setTimeout(()=>{
+    showPopup("💧 Reminder Again","Please drink water now 😊",[{text:"Okay!",action:closePopup}]);
+  },5*60*1000);
+}
+
+window.onload=function(){
+  let saved=localStorage.getItem("user");
+  if(saved){
+    document.getElementById("welcomeUser").innerText="Welcome, "+saved+" 💧";
+    document.getElementById("welcomeDash").innerText="Hello, "+saved+" 👋";
+  }
+  startIntervalReminder();
+};
+</script>
+</body>
+</html>
